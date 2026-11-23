@@ -11,8 +11,8 @@ Me comprometo a cumplir las siguientes reglas durante el desarrollo de este proy
 
 | Comandos que el agente puede ejecutar sin confirmación | Comandos que requieren mi confirmación |
 | --- | --- |
-| (complete) | (complete) |
+| `pytest -v`, `ruff check .`, `git status`, `git diff`, `git log`, `ls` | `pip install`, `git commit`, `git push`, `git tag`, `rm`, `curl`, `uvicorn app.main:app --reload` |
 
-**Nombre:** (complete)
+**Nombre:** Brandon Alexander Acevedo Pacheco
 
-**Fecha:** (complete)
+**Fecha:** 23/11/2026
