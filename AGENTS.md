@@ -46,3 +46,6 @@ nivel se desbloquea con 80 % de aciertos. Roles: docente y niño. El niño entra
 ## Lecciones aprendidas
 
 Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el error.
+
+- Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza Depends como valor por defecto (B008).
+- No nombrar un script como un módulo estándar (por ejemplo `json.py`): oculta el módulo y rompe las importaciones.

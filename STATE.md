@@ -4,7 +4,7 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 
 ## Estado actual
 
-Repositorio publicado en GitHub con el CI en verde. Página de inicio, /salud, /docs y /api/version funcionando en https://plataforma-ludica-9f75.onrender.com. El repositorio tiene AGENTS.md, STATE.md, permisos de OpenCode en opencode.json, secretos en .env (fuera de git) y un hook de pre-commit que ejecuta Ruff y las pruebas. Hay 7 pruebas pasando.
+Especificación, modelo de datos, API de actividades y carga inicial terminados (taller 8). Hay 21 pruebas pasando.
 
 ## Decisiones
 
@@ -14,7 +14,10 @@ Repositorio publicado en GitHub con el CI en verde. Página de inicio, /salud, /
 | 2026-11-16 | Trabajar cada tarea en una rama con pull request | Ningún cambio llega a main sin el CI en verde |
 | 2026-11-16 | Escribir la prueba antes del código | Lo indica AGENTS.md y confirma que la prueba detecta el fallo |
 | 2026-11-16 | La ruta /api/version lee proyecto.VERSION | La versión se cambia en un solo lugar |
+| 2026-12-03 | La lógica de actividades vive en app/servicios | Las rutas quedan sin regla de negocio |
+| 2026-12-03 | La carga inicial solo actúa si no hay clases | Reiniciar no duplica el contenido |
+| 2026-12-03 | opciones se guarda en una columna JSON | Es una lista de textos |
 
 ## Siguiente paso
 
-Definir en specs/spec.md las historias de usuario del curso de Matemáticas con la mecánica Niveles, incluida la regla de desbloqueo con 80 % de aciertos, y escribir su prueba en tests/aceptacion/.
+Taller 9: entrada del niño, pantalla de juego y regla de desbloqueo con 80 % de aciertos.
