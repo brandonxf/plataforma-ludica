@@ -1,10 +1,12 @@
 """Páginas HTML de la aplicación."""
 
+import csv
+import io
 from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Form, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 
 from app import proyecto
@@ -155,3 +157,19 @@ def ver_reporte(
 def salir_docente(request: Request):
     request.session.pop("docente_id", None)
     return _a_ingreso_docente()
+
+
+@router.get("/docente/reporte.csv")
+def descargar_reporte(sesion: SesionDep, docente: DocenteOpcional, alias: str | None = None):
+    if not docente:
+        return _a_ingreso_docente()
+    salida = io.StringIO()
+    escritor = csv.writer(salida)
+    escritor.writerow(["alias", "intentos", "actividades_completadas", "minutos_de_juego"])
+    for fila in reporte(sesion, alias):
+        minutos = f"{fila['tiempo_juego_segundos'] / 60:.1f}"
+        escritor.writerow(
+            [fila["alias"], fila["intentos"], fila["actividades_completadas"], minutos]
+        )
+    cabeceras = {"Content-Disposition": 'attachment; filename="reporte.csv"'}
+    return Response(salida.getvalue(), media_type="text/csv", headers=cabeceras)

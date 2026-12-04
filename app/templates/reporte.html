@@ -10,6 +10,7 @@
     <input id="alias" name="alias" value="{{ alias }}">
     <button class="boton boton-principal">Buscar</button>
   </form>
+  <p><a href="/docente/reporte.csv?alias={{ alias|urlencode }}">Descargar CSV</a></p>
   <div class="tarjeta tabla">
     <table>
       <thead>
