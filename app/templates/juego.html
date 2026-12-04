@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block titulo %}Mis actividades{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <img src="/static/avatares/{{ nino.avatar }}.svg" alt="{{ nino.avatar }}" width="96" height="96">
+  <h1>¡Hola, {{ nino.alias }}!</h1>
+  <p class="subtitulo">Elige una actividad.</p>
+  <nav class="enlaces">
+    {% for actividad in actividades %}
+    <a class="boton" href="/juego/{{ actividad.id }}">{{ actividad.titulo }}</a>
+    {% endfor %}
+  </nav>
+  <form class="enlaces" method="post" action="/salir"><button class="boton">Salir</button></form>
+</main>
+{% endblock %}

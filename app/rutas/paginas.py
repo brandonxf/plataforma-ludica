@@ -3,13 +3,13 @@
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import APIRouter, Form, Request
+from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app import proyecto
-from app.rutas.dependencias import SesionDep
-from app.servicios import ninos
+from app.rutas.dependencias import NinoOpcional, SesionDep
+from app.servicios import actividades, ninos
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
 plantillas = Jinja2Templates(directory=CARPETA_APP / "templates")
@@ -74,3 +74,31 @@ def abrir_sesion(
         return _formulario_codigo(request, "No encontramos ese alias en la clase.")
     request.session["nino_id"] = nino.id
     return RedirectResponse("/juego", status_code=303)
+
+
+def _a_entrar():
+    return RedirectResponse("/entrar", status_code=303)
+
+
+@router.get("/juego", response_class=HTMLResponse)
+def juego(request: Request, sesion: SesionDep, nino: NinoOpcional):
+    if not nino:
+        return _a_entrar()
+    contexto = {"nino": nino, "actividades": actividades.listar(sesion)}
+    return plantillas.TemplateResponse(request, "juego.html", contexto)
+
+
+@router.get("/juego/{actividad_id}", response_class=HTMLResponse)
+def jugar(actividad_id: int, request: Request, sesion: SesionDep, nino: NinoOpcional):
+    if not nino:
+        return _a_entrar()
+    actividad = actividades.consultar(sesion, actividad_id)
+    if not actividad:
+        raise HTTPException(404, "La actividad no existe")
+    return plantillas.TemplateResponse(request, "jugar.html", {"actividad": actividad})
+
+
+@router.post("/salir")
+def salir(request: Request):
+    request.session.pop("nino_id", None)
+    return _a_entrar()
