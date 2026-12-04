@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block titulo %}¿Quién eres?{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <h1>¿Quién eres?</h1>
+  <p class="subtitulo">Elige tu alias y un avatar.</p>
+  <form class="tarjeta formulario" method="post" action="/entrar/{{ codigo }}">
+    <fieldset class="opciones">
+      <legend>Alias</legend>
+      {% for nino in ninos %}
+      <label><input type="radio" name="nino_id" value="{{ nino.id }}" required> {{ nino.alias }}</label>
+      {% endfor %}
+    </fieldset>
+    <fieldset class="avatares">
+      <legend>Avatar</legend>
+      {% for avatar in avatares %}
+      <label>
+        <input type="radio" name="avatar" value="{{ avatar }}" required>
+        <img src="/static/avatares/{{ avatar }}.svg" alt="{{ avatar }}" width="72" height="72">
+      </label>
+      {% endfor %}
+    </fieldset>
+    <button class="boton boton-principal">Jugar</button>
+  </form>
+</main>
+{% endblock %}
