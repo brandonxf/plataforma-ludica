@@ -32,3 +32,16 @@ def al_registrar_intento(sesion: Session, nino_id: int) -> None:
 
 def progreso(sesion: Session, nino_id: int) -> dict:
     return {"niveles_abiertos": niveles_abiertos(sesion, nino_id)}
+
+
+def mejores_porcentajes(sesion: Session, nino_id: int) -> dict[int, int]:
+    """Mejor porcentaje del niño en cada nivel que ha jugado, para el reporte del docente."""
+    consulta = (
+        select(Actividad.orden, Intento.aciertos, Intento.total)
+        .join(Intento, Intento.actividad_id == Actividad.id)
+        .where(Intento.nino_id == nino_id)
+    )
+    mejores: dict[int, int] = {}
+    for orden, aciertos, total in sesion.exec(consulta).all():
+        mejores[orden] = max(mejores.get(orden, 0), round(aciertos * 100 / total))
+    return dict(sorted(mejores.items()))

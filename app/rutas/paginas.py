@@ -144,7 +144,10 @@ def ver_reporte(
 ):
     if not docente:
         return _a_ingreso_docente()
-    contexto = {"filas": reporte(sesion, alias), "alias": alias or ""}
+    filas = reporte(sesion, alias)
+    for fila in filas:
+        fila["niveles"] = mecanica.mejores_porcentajes(sesion, fila["nino_id"])
+    contexto = {"filas": filas, "alias": alias or ""}
     return plantillas.TemplateResponse(request, "reporte.html", contexto)
 
 

@@ -13,7 +13,7 @@
   <div class="tarjeta tabla">
     <table>
       <thead>
-        <tr><th>Avatar</th><th>Alias</th><th>Intentos</th><th>Actividades completadas</th><th>Minutos de juego</th></tr>
+        <tr><th>Avatar</th><th>Alias</th><th>Intentos</th><th>Actividades completadas</th><th>Minutos de juego</th><th>Mejor porcentaje por nivel</th></tr>
       </thead>
       <tbody>
         {% for fila in filas %}
@@ -23,9 +23,10 @@
           <td>{{ fila.intentos }}</td>
           <td>{{ fila.actividades_completadas }}</td>
           <td>{{ "%.1f"|format(fila.tiempo_juego_segundos / 60) }}</td>
+          <td>{% for nivel, valor in fila.niveles.items() %}Nivel {{ nivel }}: {{ valor }} %<br>{% else %}Sin intentos{% endfor %}</td>
         </tr>
         {% else %}
-        <tr><td colspan="5">No hay niños con ese alias.</td></tr>
+        <tr><td colspan="6">No hay niños con ese alias.</td></tr>
         {% endfor %}
       </tbody>
     </table>
