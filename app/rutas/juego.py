@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from app.rutas.dependencias import NinoActual, SesionDep
 from app.servicios import juego as servicio
+from app.servicios import mecanica
 
 router = APIRouter(prefix="/api", tags=["Juego"])
 
@@ -77,5 +78,11 @@ def registrar(datos: IntentoDatos, sesion: SesionDep, nino: NinoActual):
     intento = servicio.registrar_intento(sesion, nino.id, datos.model_dump())
     if not intento:
         raise HTTPException(404, "La actividad no existe")
+    mecanica.al_registrar_intento(sesion, nino.id)
     porcentaje = servicio.porcentaje(intento.aciertos, intento.total)
     return {**intento.model_dump(), "porcentaje": porcentaje}
+
+
+@router.get("/progreso")
+def progreso(sesion: SesionDep, nino: NinoActual) -> dict:
+    return mecanica.progreso(sesion, nino.id)

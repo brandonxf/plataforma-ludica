@@ -9,7 +9,7 @@ from fastapi.templating import Jinja2Templates
 
 from app import proyecto
 from app.rutas.dependencias import NinoOpcional, SesionDep
-from app.servicios import actividades, ninos
+from app.servicios import actividades, mecanica, ninos
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
 plantillas = Jinja2Templates(directory=CARPETA_APP / "templates")
@@ -84,7 +84,11 @@ def _a_entrar():
 def juego(request: Request, sesion: SesionDep, nino: NinoOpcional):
     if not nino:
         return _a_entrar()
-    contexto = {"nino": nino, "actividades": actividades.listar(sesion)}
+    contexto = {
+        "nino": nino,
+        "actividades": actividades.listar(sesion),
+        "abiertos": mecanica.progreso(sesion, nino.id)["niveles_abiertos"],
+    }
     return plantillas.TemplateResponse(request, "juego.html", contexto)
 
 
@@ -95,6 +99,8 @@ def jugar(actividad_id: int, request: Request, sesion: SesionDep, nino: NinoOpci
     actividad = actividades.consultar(sesion, actividad_id)
     if not actividad:
         raise HTTPException(404, "La actividad no existe")
+    if actividad["orden"] not in mecanica.progreso(sesion, nino.id)["niveles_abiertos"]:
+        return RedirectResponse("/juego", status_code=303)
     return plantillas.TemplateResponse(request, "jugar.html", {"actividad": actividad})
 
 
