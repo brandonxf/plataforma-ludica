@@ -8,8 +8,9 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app import proyecto
-from app.rutas.dependencias import NinoOpcional, SesionDep
+from app.rutas.dependencias import DocenteOpcional, NinoOpcional, SesionDep
 from app.servicios import actividades, docentes, mecanica, ninos
+from app.servicios.reporte import reporte
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
 plantillas = Jinja2Templates(directory=CARPETA_APP / "templates")
@@ -131,3 +132,23 @@ def abrir_sesion_docente(
         return _formulario_docente(request, "Usuario o contraseña incorrectos.")
     request.session["docente_id"] = docente.id
     return RedirectResponse("/docente/reporte", status_code=303)
+
+
+def _a_ingreso_docente():
+    return RedirectResponse("/docente/ingreso", status_code=303)
+
+
+@router.get("/docente/reporte", response_class=HTMLResponse)
+def ver_reporte(
+    request: Request, sesion: SesionDep, docente: DocenteOpcional, alias: str | None = None
+):
+    if not docente:
+        return _a_ingreso_docente()
+    contexto = {"filas": reporte(sesion, alias), "alias": alias or ""}
+    return plantillas.TemplateResponse(request, "reporte.html", contexto)
+
+
+@router.post("/docente/salir")
+def salir_docente(request: Request):
+    request.session.pop("docente_id", None)
+    return _a_ingreso_docente()
