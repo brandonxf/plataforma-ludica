@@ -4,7 +4,7 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 
 ## Estado actual
 
-Especificación, modelo de datos, API de actividades y carga inicial terminados (taller 8). Hay 21 pruebas pasando.
+MVP completo, versión 1.0 (taller 9): entrada del niño, juego, mecánica Niveles, acceso del docente y reporte.
 
 ## Decisiones
 
@@ -17,7 +17,10 @@ Especificación, modelo de datos, API de actividades y carga inicial terminados 
 | 2026-12-03 | La lógica de actividades vive en app/servicios | Las rutas quedan sin regla de negocio |
 | 2026-12-03 | La carga inicial solo actúa si no hay clases | Reiniciar no duplica el contenido |
 | 2026-12-03 | opciones se guarda en una columna JSON | Es una lista de textos |
+| 2026-12-04 | El servidor revisa cada respuesta | El navegador no recibe la respuesta antes de que el niño responda |
+| 2026-12-04 | La contraseña del docente se guarda como hash PBKDF2 | Nunca queda en texto plano |
+| 2026-12-04 | Los niveles se calculan a partir de los intentos | No hace falta un modelo nuevo |
 
 ## Siguiente paso
 
-Taller 9: entrada del niño, pantalla de juego y regla de desbloqueo con 80 % de aciertos.
+Extras: mecánica en el reporte del docente y exportación a CSV.
