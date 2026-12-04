@@ -57,6 +57,7 @@ async function terminar() {
   $("siguiente").hidden = true;
   $("opciones").replaceChildren();
   $("avance").textContent = "";
+  const antes = (await pedir("/api/progreso")).niveles_abiertos.length;
   await pedir("/api/intentos", {
     actividad_id: actividadId,
     aciertos,
@@ -64,7 +65,9 @@ async function terminar() {
     duracion_segundos: Math.round((Date.now() - inicio) / 1000),
   });
   $("enunciado").textContent = `Terminaste: ${aciertos} de ${preguntas.length} aciertos.`;
-  $("mensaje").textContent = "";
+  const despues = (await pedir("/api/progreso")).niveles_abiertos.length;
+  $("mensaje").textContent =
+    despues > antes ? "¡Abriste el nivel siguiente!" : "No se abrió un nivel nuevo esta vez.";
 }
 
 $("siguiente").addEventListener("click", () => {

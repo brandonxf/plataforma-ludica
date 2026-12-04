@@ -9,7 +9,11 @@
   <p class="subtitulo">Elige una actividad.</p>
   <nav class="enlaces">
     {% for actividad in actividades %}
-    <a class="boton" href="/juego/{{ actividad.id }}">{{ actividad.titulo }}</a>
+    {% if actividad.orden in abiertos %}
+    <a class="boton" href="/juego/{{ actividad.id }}">Nivel {{ actividad.orden }}: {{ actividad.titulo }}</a>
+    {% else %}
+    <span class="boton boton-cerrado">Nivel {{ actividad.orden }}: {{ actividad.titulo }} · Nivel cerrado</span>
+    {% endif %}
     {% endfor %}
   </nav>
   <form class="enlaces" method="post" action="/salir"><button class="boton">Salir</button></form>
