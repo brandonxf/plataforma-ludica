@@ -81,6 +81,7 @@ h1 {
 }
 
 .boton:active { transform: scale(0.97); }
+.boton[hidden] { display: none; }
 .boton-principal { color: #fff; background: var(--morado); border-color: var(--morado); }
 .boton-instalar { width: 100%; margin-top: 12px; background: var(--amarillo); border-color: var(--amarillo); }
 
