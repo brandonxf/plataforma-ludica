@@ -49,3 +49,4 @@ Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el
 
 - Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza Depends como valor por defecto (B008).
 - No nombrar un script como un módulo estándar (por ejemplo `json.py`): oculta el módulo y rompe las importaciones.
+- Los campos datetime se declaran con `sa_column=Column(DateTime)` y se guardan en hora de Colombia, porque SQLModel rechaza fechas sin zona horaria en otras columnas.
