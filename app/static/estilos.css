@@ -94,3 +94,7 @@ h1 {
 .avatares legend { grid-column: 1 / -1; }
 .aviso { color: #b3261e; font-weight: 700; }
 .boton-cerrado { color: #6b5f80; background: #eee; border-style: dashed; cursor: default; }
+.contenedor-ancho { max-width: 860px; }
+.tabla { margin-top: 20px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px; text-align: center; border-bottom: 1px solid #ddd; }

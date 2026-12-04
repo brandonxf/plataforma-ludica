@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block titulo %}Reporte de progreso{% endblock %}
+
+{% block contenido %}
+<main class="contenedor contenedor-ancho">
+  <h1>Reporte de progreso</h1>
+  <form class="formulario" method="get" action="/docente/reporte">
+    <label for="alias">Buscar por alias</label>
+    <input id="alias" name="alias" value="{{ alias }}">
+    <button class="boton boton-principal">Buscar</button>
+  </form>
+  <div class="tarjeta tabla">
+    <table>
+      <thead>
+        <tr><th>Avatar</th><th>Alias</th><th>Intentos</th><th>Actividades completadas</th><th>Minutos de juego</th></tr>
+      </thead>
+      <tbody>
+        {% for fila in filas %}
+        <tr>
+          <td><img src="/static/avatares/{{ fila.avatar }}.svg" alt="{{ fila.avatar }}" width="36" height="36"></td>
+          <td>{{ fila.alias }}</td>
+          <td>{{ fila.intentos }}</td>
+          <td>{{ fila.actividades_completadas }}</td>
+          <td>{{ "%.1f"|format(fila.tiempo_juego_segundos / 60) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No hay niños con ese alias.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <form class="enlaces" method="post" action="/docente/salir"><button class="boton">Salir</button></form>
+</main>
+{% endblock %}
