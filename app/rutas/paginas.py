@@ -1,12 +1,15 @@
 """Páginas HTML de la aplicación."""
 
 from pathlib import Path
+from typing import Annotated
 
-from fastapi import APIRouter, Request
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import APIRouter, Form, Request
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app import proyecto
+from app.rutas.dependencias import SesionDep
+from app.servicios import ninos
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
 plantillas = Jinja2Templates(directory=CARPETA_APP / "templates")
@@ -36,3 +39,38 @@ def service_worker():
         media_type="application/javascript",
         headers={"Cache-Control": "no-cache"},
     )
+
+
+def _formulario_codigo(request: Request, aviso: str | None = None):
+    return plantillas.TemplateResponse(request, "entrar.html", {"aviso": aviso})
+
+
+@router.get("/entrar", response_class=HTMLResponse)
+def entrar(request: Request, codigo: str | None = None):
+    if codigo:
+        return RedirectResponse(f"/entrar/{codigo.strip().upper()}", status_code=303)
+    return _formulario_codigo(request)
+
+
+@router.get("/entrar/{codigo}", response_class=HTMLResponse)
+def elegir(codigo: str, request: Request, sesion: SesionDep):
+    lista = ninos.ninos_de_la_clase(sesion, codigo)
+    if lista is None:
+        return _formulario_codigo(request, "Código de clase no encontrado.")
+    contexto = {"codigo": codigo.upper(), "ninos": lista, "avatares": ninos.AVATARES}
+    return plantillas.TemplateResponse(request, "elegir.html", contexto)
+
+
+@router.post("/entrar/{codigo}")
+def abrir_sesion(
+    codigo: str,
+    request: Request,
+    sesion: SesionDep,
+    nino_id: Annotated[int, Form()],
+    avatar: Annotated[ninos.Avatar, Form()],
+):
+    nino = ninos.ingresar(sesion, codigo, nino_id, avatar)
+    if not nino:
+        return _formulario_codigo(request, "No encontramos ese alias en la clase.")
+    request.session["nino_id"] = nino.id
+    return RedirectResponse("/juego", status_code=303)
