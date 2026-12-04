@@ -1,8 +1,11 @@
 """Contenido inicial del curso de Matemáticas. Todos los datos son ficticios."""
 
+import os
+
 from sqlmodel import Session, select
 
-from app.modelos import Actividad, Clase, Nino, Pregunta
+from app.modelos import Actividad, Clase, Docente, Nino, Pregunta
+from app.servicios.docentes import crear_docente
 
 NINOS = [("Colibrí Veloz", "colibri"), ("Tortuga Sabia", "tortuga"), ("Delfín Azul", "delfin")]
 
@@ -50,3 +53,10 @@ def cargar_datos_iniciales(sesion: Session) -> None:
             sesion.add(Pregunta(enunciado=enunciado, opciones=opciones,
                                 respuesta_correcta=correcta, actividad_id=actividad.id))
     sesion.commit()
+
+
+def crear_docente_inicial(sesion: Session) -> None:
+    """Crea el usuario docente con la contraseña de la variable de entorno, si no hay ninguno."""
+    contrasena = os.getenv("DOCENTE_CONTRASENA")
+    if contrasena and not sesion.exec(select(Docente)).first():
+        crear_docente(sesion, "docente", contrasena)
